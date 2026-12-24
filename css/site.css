@@ -135,7 +135,7 @@ a:hover { color: var(--leaf-deep); text-decoration-thickness: 2px; }
 .videos a:hover { text-decoration: underline; }
 .videos .frame { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 10px; background: var(--leaf-pale); }
 .videos .frame img, .videos .frame iframe { width: 100%; height: 100%; object-fit: cover; }
-.videos .frame b { position: absolute; left: 0; bottom: 0; padding: 5px 14px; background: var(--maroon); color: #fff; font-weight: 600; }
+.videos .frame span { position: absolute; left: 0; bottom: 0; padding: 5px 14px; background: var(--maroon); color: #fff; font-weight: 600; }
 
 /* Questions */
 .asks details { border-top: 1px solid var(--line); }
