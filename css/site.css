@@ -1,4 +1,14 @@
 /* Dr. Anjali Gupta: public pages. Colours come from the logo. */
+/* Fonts are served from this site. The "Georgia", "Times" and "Arial" faces are
+   system fonts resized to match, so text does not jump when the real ones arrive. */
+@font-face { font-family: "Eczar"; font-weight: 400 800; font-display: swap; src: url("/fonts/eczar-latin.woff2") format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("/fonts/mukta-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("/fonts/mukta-600-latin.woff2") format("woff2"); }
+@font-face { font-family: "Eczar Georgia"; font-weight: 400 700; src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"); size-adjust: 90.5%; ascent-override: 126.3%; descent-override: 70.1%; line-gap-override: 0.0%; }
+@font-face { font-family: "Eczar Times"; font-weight: 400 700; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"); size-adjust: 107.4%; ascent-override: 106.4%; descent-override: 59.0%; line-gap-override: 0.0%; }
+@font-face { font-family: "Mukta Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 93.5%; ascent-override: 120.8%; descent-override: 56.9%; line-gap-override: 0.0%; }
+@font-face { font-family: "Mukta Arial"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 90.2%; ascent-override: 125.3%; descent-override: 59.0%; line-gap-override: 0.0%; }
+
 :root {
   --maroon: #7a2231;
   --maroon-deep: #5c1824;
@@ -9,8 +19,8 @@
   --ink: #382b2e;
   --ink-soft: #5f5154;
   --line: #d9d2cb;
-  --head: "Eczar", Georgia, serif;
-  --body: "Mukta", "Segoe UI", sans-serif;
+  --head: "Eczar", "Eczar Georgia", "Eczar Times", serif;
+  --body: "Mukta", "Mukta Arial", sans-serif;
   --gutter: clamp(20px, 4vw, 48px);
 }
 
@@ -49,7 +59,7 @@ a:hover { color: var(--leaf-deep); text-decoration-thickness: 2px; }
 .site-head .logo img { width: 176px; }
 .site-nav { margin-left: auto; }
 .site-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.site-nav a { display: block; padding: 10px 14px; color: var(--ink); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; }
+.site-nav a { display: block; padding: 10px 14px; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
 .site-nav a:hover { color: var(--maroon); }
 .site-nav a[aria-current] { color: var(--maroon); border-color: var(--maroon); }
 .menu-btn { display: none; margin-left: auto; min-height: 46px; padding: 6px 18px; font: 600 1.05rem var(--body); color: var(--maroon); background: #fff; border: 2px solid var(--maroon); border-radius: 6px; cursor: pointer; }
@@ -60,7 +70,7 @@ a:hover { color: var(--leaf-deep); text-decoration-thickness: 2px; }
 .open-text .lead { margin-top: 22px; max-width: 50ch; }
 /* Portrait is a cut-out: always shown whole, never cropped or enlarged */
 .open-photo { display: grid; place-items: center; padding: 36px var(--gutter); }
-.open-photo img { width: auto; max-height: 600px; }
+.open-photo img { width: min(100%, 443px); aspect-ratio: 606 / 820; }
 
 /* Timings */
 .times { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
@@ -73,11 +83,11 @@ a:hover { color: var(--leaf-deep); text-decoration-thickness: 2px; }
 .families { background: var(--maroon); color: #fff; padding-block: clamp(52px, 7vw, 88px); }
 .families h2 { color: #fff; }
 .strip { display: flex; max-width: 1500px; margin-inline: auto; }
-.strip button { flex: 1 1 0; min-width: 0; padding: 0 0 14px; border: 0; background: none; color: #fff; font: 500 1.1rem var(--body); text-align: left; cursor: pointer; }
+.strip button { flex: 1 1 0; min-width: 0; padding: 0 0 14px; border: 0; background: none; color: #fff; font: 400 1.1rem var(--body); text-align: left; cursor: pointer; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .strip span { display: block; margin-top: 0; padding: 12px 14px 8px; border-top: 6px solid transparent; }
 .strip button:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.strip button[aria-pressed="true"] span { border-top-color: #f0c27f; font-weight: 700; }
+.strip button[aria-pressed="true"] span { border-top-color: #f0c27f; font-weight: 600; }
 .strip button:focus-visible { outline-color: #f0c27f; outline-offset: -4px; }
 .said { margin: 28px 0 0; }
 .said + .said { margin-top: 48px; }
@@ -131,7 +141,7 @@ a:hover { color: var(--leaf-deep); text-decoration-thickness: 2px; }
 
 /* Videos */
 .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; list-style: none; margin: 0; padding: 0; }
-.videos a { display: block; color: var(--ink); text-decoration: none; font-weight: 500; }
+.videos a { display: block; color: var(--ink); text-decoration: none; font-weight: 600; }
 .videos a:hover { text-decoration: underline; }
 .videos .frame { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 10px; background: var(--leaf-pale); }
 .videos .frame img, .videos .frame iframe { width: 100%; height: 100%; object-fit: cover; }
@@ -209,7 +219,7 @@ figcaption { margin-top: 10px; font-size: 1rem; color: var(--ink-soft); }
   .open-text { padding: 40px var(--gutter) 32px; }
   .open .btn-line { display: none; } /* the bar at the bottom already has Call */
   .open-photo { padding: 0 var(--gutter) 40px; }
-  .open-photo img { max-height: 440px; }
+  .open-photo img { width: min(100%, 325px); }
   .times > div, .times > div + div { padding: 22px 0; border-left: 0; }
   .times > div + div { border-top: 1px solid var(--line); }
   .strip { overflow-x: auto; scroll-snap-type: x proximity; }
@@ -224,3 +234,6 @@ figcaption { margin-top: 10px; font-size: 1rem; color: var(--ink-soft); }
 
 @media (max-width: 520px) { .videos { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.fill { width: 100%; }
+.actions.flush { margin-top: 0; }
